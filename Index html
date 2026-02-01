@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi, Will You Be My Valentine?</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Poppins',Arial,sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fecfef,#ffecd2);
+  overflow:hidden;
+}
+
+.card{
+  background:rgba(255,255,255,0.92);
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  max-width:600px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  z-index:2;
+}
+
+h1{
+  color:#e91e63;
+  font-size:2.8rem;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:1.3rem;
+  margin:20px 0;
+  color:#444;
+}
+
+.hearts{
+  font-size:2rem;
+  margin:15px 0;
+}
+
+.buttons{
+  position:relative;
+  height:90px;
+}
+
+button{
+  font-size:1.2rem;
+  padding:15px 30px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes{
+  background:#4caf50;
+  color:white;
+}
+
+.yes:hover{
+  transform:scale(1.15);
+}
+
+.no{
+  background:#f44336;
+  color:white;
+  position:absolute;
+}
+
+.float-heart{
+  position:absolute;
+  bottom:-40px;
+  font-size:24px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0) rotate(0deg);}
+  to{transform:translateY(-120vh) rotate(360deg);}
+}
+
+/* Success Screen */
+.success{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:white;
+  z-index:10;
+  text-align:center;
+}
+
+.success h1{
+  font-size:3.8rem;
+}
+
+.success p{
+  font-size:1.6rem;
+}
+
+footer{
+  position:fixed;
+  bottom:15px;
+  font-size:0.85rem;
+  color:#fce4ec;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="card">
+  <h1>Aditi, will you be my Valentine? 💖</h1>
+
+  <p>
+    Hey <b>Aditi</b>,<br>
+    I’m <b>Yash</b> — and honestly, I’ve been thinking about you a lot lately.<br>
+    You make my days brighter without even trying.<br>
+    Will you make this Valentine’s Day special with me?
+  </p>
+
+  <div class="hearts">❤️ 💕 💖 💗 💓</div>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClicked()">Yes 😍</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<div class="success" id="success">
+  <h1>YAY!!! 💕</h1>
+  <p>Aditi, you just made <b>Yash’s</b> Valentine’s Day perfect ✨</p>
+  <p>I promise to keep this smile safe ❤️</p>
+</div>
+
+<footer>Made with ❤️ by Yash, just for Aditi</footer>
+
+<script>
+// floating hearts
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="float-heart";
+  heart.innerHTML
